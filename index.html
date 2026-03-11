@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미스터멘션 - 단기임대·월세 공유 플랫폼</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #e84c3d;
+      --primary-dark: #c0392b;
+      --primary-light: #fff0ee;
+      --text-dark: #1a1a2e;
+      --text-gray: #666;
+      --text-light: #aaa;
+      --bg-light: #f7f8fc;
+      --border: #eaeaea;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.07);
+      --shadow-md: 0 8px 28px rgba(0,0,0,0.12);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.16);
+      --radius: 18px;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; }
+
+    /* ==============================
+       HEADER
+    ============================== */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 68px;
+      max-width: 1320px; margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 23px; font-weight: 800; color: var(--primary);
+      letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;
+    }
+    .logo i { font-size: 20px; }
+    .logo span { color: var(--text-dark); }
+
+    .header-nav { display: flex; align-items: center; gap: 32px; }
+    .header-nav a {
+      font-size: 14px; font-weight: 600; color: var(--text-gray);
+      transition: color .2s; display: flex; align-items: center; gap: 6px;
+    }
+    .header-nav a i { font-size: 13px; }
+    .header-nav a:hover { color: var(--primary); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-selector {
+      display: flex; gap: 5px; align-items: center;
+      font-size: 12px; color: var(--text-light); margin-right: 6px;
+    }
+    .lang-selector span { cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: color .2s; }
+    .lang-selector span:hover { color: var(--primary); }
+    .lang-selector .sep { color: var(--border); }
+
+    .btn-login {
+      padding: 9px 20px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 13px; font-weight: 600;
+      color: var(--text-dark); background: var(--white);
+      cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-login:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-signup {
+      padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 700;
+      color: var(--white); background: var(--primary); cursor: pointer;
+      border: none; transition: background .2s; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-signup:hover { background: var(--primary-dark); }
+
+    .region-tabs { border-top: 1px solid var(--border); }
+    .region-tabs-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 48px;
+      display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+    }
+    .region-tabs-inner::-webkit-scrollbar { display: none; }
+
+    .region-tab {
+      padding: 12px 22px; font-size: 13px; font-weight: 600;
+      color: var(--text-gray); cursor: pointer; white-space: nowrap;
+      border-bottom: 2px solid transparent; transition: all .2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .region-tab i { font-size: 12px; }
+    .region-tab.active, .region-tab:hover { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* ==============================
+       HERO
+    ============================== */
+    .hero {
+      position: relative; min-height: 520px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,26,46,0.75) 0%, rgba(232,76,61,0.45) 100%);
+    }
+
+    .hero-content {
+      position: relative; text-align: center; color: var(--white); padding: 0 24px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 50px;
+      padding: 8px 20px; font-size: 13px; margin-bottom: 22px;
+    }
+    .hero-eyebrow i { color: #fcd34d; }
+
+    .hero-content h1 {
+      font-size: 46px; font-weight: 800; line-height: 1.25;
+      margin-bottom: 16px; text-shadow: 0 2px 16px rgba(0,0,0,0.35);
+    }
+    .hero-content h1 em { color: #fcd34d; font-style: normal; }
+
+    .hero-content p {
+      font-size: 17px; opacity: 0.9; margin-bottom: 36px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+    }
+
+    .hero-search {
+      display: flex; background: var(--white); border-radius: 60px;
+      overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      max-width: 600px; margin: 0 auto;
+    }
+    .hero-search-icon {
+      display: flex; align-items: center; padding: 0 18px 0 22px;
+      color: var(--text-light); font-size: 16px;
+    }
+    .hero-search input {
+      flex: 1; padding: 18px 0; border: none; outline: none;
+      font-size: 15px; color: var(--text-dark); font-family: inherit;
+    }
+    .hero-search button {
+      padding: 14px 30px; margin: 6px 6px 6px 0; background: var(--primary);
+      color: var(--white); border: none; font-size: 14px; font-weight: 700;
+      cursor: pointer; border-radius: 54px; transition: background .2s;
+      display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .hero-search button:hover { background: var(--primary-dark); }
+
+    .hero-tags {
+      display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3); color: white;
+      padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: background .2s; display: flex; align-items: center; gap: 6px;
+    }
+    .hero-tag i { font-size: 12px; }
+    .hero-tag:hover { background: rgba(255,255,255,0.28); }
+
+    /* ==============================
+       SECTION COMMON
+    ============================== */
+    section { padding: 72px 0; }
+    .section-inner { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px;
+    }
+    .section-title { font-size: 28px; font-weight: 800; color: var(--text-dark); }
+    .section-subtitle { font-size: 14px; color: var(--text-gray); margin-top: 6px; }
+    .section-link {
+      font-size: 14px; color: var(--primary); font-weight: 600;
+      display: flex; align-items: center; gap: 6px; transition: gap .2s;
+    }
+    .section-link:hover { gap: 10px; }
+
+    /* ==============================
+       CATEGORIES
+    ============================== */
+    .categories { background: var(--bg-light); }
+
+    .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+
+    .category-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px 16px; text-align: center; cursor: pointer;
+      transition: all .28s; border: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+    .category-card:hover {
+      border-color: var(--primary); transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(232,76,61,0.15);
+    }
+
+    .cat-icon-wrap {
+      width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      transition: transform .28s;
+    }
+    .category-card:hover .cat-icon-wrap { transform: scale(1.1) rotate(-4deg); }
+
+    .cat-1 { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #92400e; }
+    .cat-2 { background: linear-gradient(135deg, #a5f3fc, #06b6d4); color: #0e7490; }
+    .cat-3 { background: linear-gradient(135deg, #bbf7d0, #22c55e); color: #166534; }
+    .cat-4 { background: linear-gradient(135deg, #fecaca, #ef4444); color: #7f1d1d; }
+    .cat-5 { background: linear-gradient(135deg, #ddd6fe, #8b5cf6); color: #3b0764; }
+    .cat-6 { background: linear-gradient(135deg, #fed7aa, #f97316); color: #7c2d12; }
+
+    .category-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .category-count { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+    /* ==============================
+       ROOM CARDS
+    ============================== */
+    .room-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+    .room-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: all .28s; cursor: pointer;
+    }
+    .room-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+    .room-img-wrap { position: relative; overflow: hidden; height: 210px; }
+    .room-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .room-card:hover .room-img-wrap img { transform: scale(1.06); }
+
+    .room-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.18) 0%, transparent 50%);
+    }
+
+    .room-img-badge {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 11px; font-weight: 700; padding: 4px 12px;
+      border-radius: 50px; backdrop-filter: blur(6px);
+    }
+    .badge-short  { background: rgba(232,76,61,0.85); color: white; }
+    .badge-monthly { background: rgba(59,130,246,0.85); color: white; }
+    .badge-workcation { background: rgba(34,197,94,0.85); color: white; }
+
+    .room-heart {
+      position: absolute; top: 12px; right: 14px;
+      width: 34px; height: 34px; background: rgba(255,255,255,0.9);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 15px; cursor: pointer; transition: transform .2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .room-heart:hover { transform: scale(1.2); }
+    .room-heart i { color: #ccc; transition: color .2s; }
+    .room-heart.active i { color: var(--primary); }
+
+    .room-body { padding: 18px 18px 14px; }
+    .room-title {
+      font-size: 15px; font-weight: 700; margin-bottom: 7px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dark);
+    }
+    .room-location {
+      font-size: 13px; color: var(--text-gray); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .room-location i { color: var(--primary); font-size: 12px; }
+    .room-price { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .room-price span { font-size: 13px; font-weight: 400; color: var(--text-light); }
+
+    .room-tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+    .room-tag {
+      font-size: 11px; padding: 4px 10px; background: var(--bg-light);
+      border-radius: 6px; color: var(--text-gray); font-weight: 500;
+    }
+
+    .room-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px; border-top: 1px solid var(--border);
+    }
+    .room-rating { font-size: 13px; color: var(--text-gray); display: flex; align-items: center; gap: 5px; }
+    .room-rating i { color: #f59e0b; }
+
+    /* ==============================
+       REGION CARDS
+    ============================== */
+    .region-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+
+    .region-card {
+      border-radius: var(--radius); overflow: hidden;
+      aspect-ratio: 3/4; position: relative; cursor: pointer;
+      box-shadow: var(--shadow-md); transition: transform .3s;
+    }
+    .region-card:hover { transform: scale(1.03); }
+
+    .region-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      transition: transform .5s ease;
+    }
+    .region-card:hover .region-bg { transform: scale(1.08); }
+
+    .region-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 55%, transparent 100%);
+    }
+
+    .region-info {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 22px 18px;
+      color: var(--white);
+    }
+    .region-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .region-count { font-size: 12px; opacity: 0.75; display: flex; align-items: center; gap: 5px; }
+    .region-count i { font-size: 11px; }
+
+    /* Unsplash region images */
+    .rg-jeju     { background-image: url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80'); }
+    .rg-busan    { background-image: url('https://images.unsplash.com/photo-1578895606649-ef5e73d5c9e7?w=600&q=80'); }
+    .rg-seoul    { background-image: url('https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=600&q=80'); }
+    .rg-gangwon  { background-image: url('https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=600&q=80'); }
+    .rg-gyeongju { background-image: url('https://images.unsplash.com/photo-1548115184-bc6544d06a58?w=600&q=80'); }
+
+    /* ==============================
+       STATS
+    ============================== */
+    .stats { background: var(--white); padding: 64px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+    .stat-item {
+      padding: 32px 24px; text-align: center;
+      border-right: 1px solid var(--border); position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-icon {
+      width: 52px; height: 52px; border-radius: 16px; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .si-1 { background: #fff0ee; color: var(--primary); }
+    .si-2 { background: #eef4ff; color: #3b82f6; }
+    .si-3 { background: #f0fff4; color: #22c55e; }
+    .si-4 { background: #fffbeb; color: #f59e0b; }
+
+    .stat-value { font-size: 40px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+    .stat-label { font-size: 14px; color: var(--text-gray); font-weight: 500; }
+
+    /* ==============================
+       HOST BANNER
+    ============================== */
+    .host-banner {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: var(--white); padding: 88px 0; position: relative; overflow: hidden;
+    }
+    .host-banner::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,76,61,0.2), transparent 70%);
+    }
+
+    .host-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+
+    .host-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px; padding: 7px 18px; font-size: 12px; font-weight: 600;
+      margin-bottom: 20px; color: #fcd34d;
+    }
+    .host-text h2 { font-size: 38px; font-weight: 800; line-height: 1.25; margin-bottom: 18px; }
+    .host-text h2 em { color: #fcd34d; font-style: normal; }
+    .host-text p { font-size: 16px; opacity: 0.82; line-height: 1.75; margin-bottom: 36px; }
+
+    .host-features { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .host-feature { display: flex; align-items: flex-start; gap: 14px; }
+    .hf-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(255,255,255,0.12); display: flex; align-items: center;
+      justify-content: center; font-size: 17px; flex-shrink: 0; color: #fcd34d;
+    }
+    .hf-text strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .hf-text span { font-size: 13px; opacity: 0.7; }
+
+    .btn-host {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 40px; background: var(--primary); color: var(--white);
+      border-radius: 60px; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: all .25s; box-shadow: 0 6px 24px rgba(232,76,61,0.4);
+    }
+    .btn-host:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 10px 32px rgba(232,76,61,0.5); }
+
+    .host-photo-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 240px 180px; gap: 14px; }
+    .hp-item {
+      border-radius: 16px; overflow: hidden; position: relative;
+    }
+    .hp-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .hp-item:hover img { transform: scale(1.05); }
+    .hp-item:first-child { grid-column: span 2; }
+
+    /* ==============================
+       WORKCATION
+    ============================== */
+    .workcation { background: var(--bg-light); }
+    .wc-banner {
+      border-radius: 28px; overflow: hidden; position: relative;
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+      color: var(--white);
+    }
+    .wc-left { padding: 56px 56px; }
+    .wc-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px; padding: 7px 18px; font-size: 12px; font-weight: 600;
+      margin-bottom: 22px; color: #7dd3fc;
+    }
+    .wc-left h2 { font-size: 32px; font-weight: 800; line-height: 1.3; margin-bottom: 14px; }
+    .wc-left p { font-size: 15px; opacity: 0.82; margin-bottom: 28px; line-height: 1.7; }
+
+    .wc-info { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .wc-info-item { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .wc-info-item i { width: 28px; height: 28px; background: rgba(125,211,252,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #7dd3fc; flex-shrink: 0; }
+
+    .btn-wc {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; background: #7dd3fc; color: #0f3460;
+      border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all .2s;
+    }
+    .btn-wc:hover { background: #bae6fd; transform: translateY(-2px); }
+
+    .wc-right { padding: 48px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: center; background: rgba(0,0,0,0.08); }
+    .wc-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px; padding: 26px 20px; text-align: center; backdrop-filter: blur(8px);
+      transition: transform .2s;
+    }
+    .wc-stat:hover { transform: translateY(-4px); }
+    .wc-stat-icon { font-size: 28px; margin-bottom: 10px; color: #7dd3fc; }
+    .wc-stat-value { font-size: 28px; font-weight: 800; margin-bottom: 5px; }
+    .wc-stat-label { font-size: 12px; opacity: 0.7; }
+
+    /* ==============================
+       REVIEWS
+    ============================== */
+    .reviews { background: var(--bg-light); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .review-card {
+      background: var(--white); border-radius: var(--radius); padding: 28px;
+      box-shadow: var(--shadow-sm); transition: all .25s;
+    }
+    .review-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+
+    .review-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .review-avatar {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; background: linear-gradient(135deg, var(--primary), #ff8a80);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 18px; font-weight: 700;
+    }
+    .reviewer-name { font-size: 15px; font-weight: 700; }
+    .reviewer-date { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+    .review-stars { display: flex; gap: 3px; margin-bottom: 12px; }
+    .review-stars i { color: #f59e0b; font-size: 14px; }
+
+    .review-text { font-size: 14px; color: var(--text-gray); line-height: 1.75; }
+
+    .review-room {
+      font-size: 12px; color: var(--text-light); margin-top: 16px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .review-room i { color: var(--primary); }
+
+    /* ==============================
+       APP DOWNLOAD
+    ============================== */
+    .app-section {
+      background: linear-gradient(135deg, #1a1a2e 0%, #e84c3d 100%);
+      color: white; padding: 88px 0; text-align: center;
+    }
+    .app-section h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .app-section p { font-size: 17px; opacity: 0.85; margin-bottom: 40px; }
+
+    .app-buttons { display: flex; gap: 16px; justify-content: center; }
+    .app-btn {
+      display: flex; align-items: center; gap: 14px; padding: 16px 32px;
+      background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 16px; color: white; cursor: pointer; transition: all .25s;
+      backdrop-filter: blur(8px);
+    }
+    .app-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-3px); }
+    .app-btn i { font-size: 30px; }
+    .app-btn-text strong { display: block; font-size: 16px; font-weight: 700; }
+    .app-btn-text small { font-size: 11px; opacity: 0.7; }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    footer { background: #12122a; color: rgba(255,255,255,0.55); padding: 60px 0 0; }
+    .footer-inner { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 52px; margin-bottom: 52px; }
+
+    .footer-brand .logo { font-size: 22px; margin-bottom: 16px; display: block; color: var(--primary); }
+    .footer-brand .logo span { color: white; }
+    .footer-desc { font-size: 13px; line-height: 1.9; margin-bottom: 22px; }
+
+    .footer-social { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.08); display: flex; align-items: center;
+      justify-content: center; font-size: 16px; cursor: pointer; transition: all .2s;
+      color: rgba(255,255,255,0.6);
+    }
+    .social-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+
+    .footer-col h4 { font-size: 14px; font-weight: 700; color: white; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-col ul li a { font-size: 13px; transition: color .2s; display: flex; align-items: center; gap: 7px; }
+    .footer-col ul li a:hover { color: white; }
+    .footer-col ul li a i { font-size: 11px; color: var(--primary); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08); padding: 24px 0;
+    }
+    .footer-bottom-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-info { font-size: 12px; line-height: 1.9; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); transition: color .2s; }
+    .footer-links a:hover { color: white; }
+
+    /* ==============================
+       FLOATING
+    ============================== */
+    .floating { position: fixed; bottom: 32px; right: 32px; z-index: 999; display: flex; flex-direction: column; gap: 10px; }
+    .float-btn {
+      width: 52px; height: 52px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 18px;
+      cursor: pointer; box-shadow: var(--shadow-md); transition: transform .2s;
+    }
+    .float-btn:hover { transform: scale(1.12); }
+    .float-chat { background: #06b6d4; color: white; }
+    .float-top { background: white; color: var(--text-dark); border: 1px solid var(--border); }
+
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 1100px) {
+      .category-grid { grid-template-columns: repeat(4, 1fr); }
+      .room-grid { grid-template-columns: repeat(2, 1fr); }
+      .region-grid { grid-template-columns: repeat(3, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .header-top, .section-inner, .footer-inner, .footer-bottom-inner { padding: 0 20px; }
+      .region-tabs-inner { padding: 0 20px; }
+      .hero-content h1 { font-size: 30px; }
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .room-grid, .review-grid { grid-template-columns: 1fr 1fr; }
+      .region-grid { grid-template-columns: repeat(2, 1fr); }
+      .host-inner, .wc-banner { grid-template-columns: 1fr; }
+      .hp-item:first-child { grid-column: span 1; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .header-nav, .lang-selector { display: none; }
+      .floating { bottom: 20px; right: 20px; }
+    }
+    @media (max-width: 480px) {
+      .room-grid, .review-grid { grid-template-columns: 1fr; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ==============================
+       ANIMATIONS
+    ============================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content { animation: fadeUp .8s ease; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-top">
+    <a href="#" class="logo">
+      <i class="fa-solid fa-house-chimney-heart"></i>
+      미스터<span>멘션</span>
+    </a>
+
+    <nav class="header-nav">
+      <a href="#"><i class="fa-regular fa-calendar-days"></i> 단기임대</a>
+      <a href="#"><i class="fa-regular fa-building"></i> 월세</a>
+      <a href="#"><i class="fa-solid fa-laptop"></i> 워케이션</a>
+      <a href="#"><i class="fa-solid fa-star"></i> 이벤트</a>
+      <a href="#"><i class="fa-solid fa-plus-circle"></i> 호스트 등록</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-selector">
+        <span>KR</span><span class="sep">|</span>
+        <span>EN</span><span class="sep">|</span>
+        <span>JP</span>
+      </div>
+      <button class="btn-login"><i class="fa-regular fa-user"></i> 로그인</button>
+      <button class="btn-signup"><i class="fa-solid fa-right-to-bracket"></i> 회원가입</button>
+    </div>
+  </div>
+
+  <div class="region-tabs">
+    <div class="region-tabs-inner">
+      <div class="region-tab active"><i class="fa-solid fa-globe"></i> 전체</div>
+      <div class="region-tab"><i class="fa-solid fa-water"></i> 제주도</div>
+      <div class="region-tab"><i class="fa-solid fa-city"></i> 서울</div>
+      <div class="region-tab"><i class="fa-solid fa-umbrella-beach"></i> 부산</div>
+      <div class="region-tab"><i class="fa-solid fa-mountain"></i> 강원도</div>
+      <div class="region-tab"><i class="fa-solid fa-torii-gate"></i> 경주</div>
+      <div class="region-tab"><i class="fa-solid fa-fish"></i> 여수</div>
+      <div class="region-tab"><i class="fa-solid fa-leaf"></i> 전주</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <i class="fa-solid fa-fire"></i>
+      지금 가장 인기 있는 숙소를 찾아보세요
+    </div>
+    <h1>여러분의 <em>쉼</em>은<br>어디에 있나요?</h1>
+    <p>단기임대부터 월세, 워케이션까지 — 미스터멘션에서 시작하세요</p>
+
+    <div class="hero-search">
+      <div class="hero-search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <input type="text" placeholder="지역, 숙소명을 검색해보세요" />
+      <button><i class="fa-solid fa-search"></i> 검색하기</button>
+    </div>
+
+    <div class="hero-tags">
+      <span class="hero-tag"><i class="fa-solid fa-water"></i> 제주 감성</span>
+      <span class="hero-tag"><i class="fa-solid fa-eye"></i> 오션뷰</span>
+      <span class="hero-tag"><i class="fa-solid fa-laptop-code"></i> 워케이션</span>
+      <span class="hero-tag"><i class="fa-solid fa-house"></i> 통임대</span>
+      <span class="hero-tag"><i class="fa-solid fa-spa"></i> 자연 힐링</span>
+      <span class="hero-tag"><i class="fa-solid fa-paw"></i> 반려동물</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">원하는 유형으로 찾아보세요</h2>
+        <p class="section-subtitle">다양한 숙소 유형 중 나에게 맞는 공간을 선택하세요</p>
+      </div>
+      <a href="#" class="section-link">전체 보기 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card reveal">
+        <div class="cat-icon-wrap cat-1"><i class="fa-solid fa-building"></i></div>
+        <div class="category-name">아파트</div>
+        <div class="category-count">2,483개</div>
+      </div>
+      <div class="category-card reveal">
+        <div class="cat-icon-wrap cat-2"><i class="fa-solid fa-house-chimney"></i></div>
+        <div class="category-name">빌라 / 주택</div>
+        <div class="category-count">1,892개</div>
+      </div>
+      <div class="category-card reveal">
+        <div class="cat-icon-wrap cat-3"><i class="fa-solid fa-bed"></i></div>
+        <div class="category-name">게스트하우스</div>
+        <div class="category-count">758개</div>
+      </div>
+      <div class="category-card reveal">
+        <div class="cat-icon-wrap cat-4"><i class="fa-solid fa-person-swimming"></i></div>
+        <div class="category-name">풀빌라</div>
+        <div class="category-count">312개</div>
+      </div>
+      <div class="category-card reveal">
+        <div class="cat-icon-wrap cat-5"><i class="fa-solid fa-tree"></i></div>
+        <div class="category-name">펜션 / 독채</div>
+        <div class="category-count">1,205개</div>
+      </div>
+      <div class="category-card reveal">
+        <div class="cat-icon-wrap cat-6"><i class="fa-solid fa-laptop"></i></div>
+        <div class="category-name">워케이션</div>
+        <div class="category-count">486개</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED ROOMS ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">인기 단기임대 숙소</h2>
+        <p class="section-subtitle">지금 가장 많이 찾는 공간을 만나보세요</p>
+      </div>
+      <a href="#" class="section-link">전체 보기 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="room-grid">
+      <!-- Room 1 -->
+      <div class="room-card reveal">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt="제주 풀빌라" loading="lazy">
+          <div class="room-img-overlay"></div>
+          <span class="room-img-badge badge-short">단기임대</span>
+          <div class="room-heart" onclick="toggleHeart(this)"><i class="fa-solid fa-heart"></i></div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">제주 오션뷰 독채 풀빌라 A동</div>
+          <div class="room-location"><i class="fa-solid fa-location-dot"></i> 제주특별자치도 서귀포시</div>
+          <div class="room-price">180,000원 <span>/ 1박</span></div>
+          <div class="room-tags">
+            <span class="room-tag">오션뷰</span>
+            <span class="room-tag">수영장</span>
+            <span class="room-tag">BBQ</span>
+            <span class="room-tag">반려동물</span>
+          </div>
+        </div>
+        <div class="room-footer">
+          <span class="room-rating"><i class="fa-solid fa-star"></i> 4.9 <span style="color:#ccc">(128)</span></span>
+          <span style="font-size:12px;color:var(--text-light)"><i class="fa-solid fa-eye"></i> 2.4k 조회</span>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="room-card reveal">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="서울 원룸" loading="lazy">
+          <div class="room-img-overlay"></div>
+          <span class="room-img-badge badge-monthly">월세</span>
+          <div class="room-heart active" onclick="toggleHeart(this)"><i class="fa-solid fa-heart"></i></div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">서울 강남 신축 풀옵션 원룸</div>
+          <div class="room-location"><i class="fa-solid fa-location-dot"></i> 서울특별시 강남구 역삼동</div>
+          <div class="room-price">95만원 <span>/ 월</span></div>
+          <div class="room-tags">
+            <span class="room-tag">풀옵션</span>
+            <span class="room-tag">신축</span>
+            <span class="room-tag">역세권</span>
+          </div>
+        </div>
+        <div class="room-footer">
+          <span class="room-rating"><i class="fa-solid fa-star"></i> 4.7 <span style="color:#ccc">(56)</span></span>
+          <span style="font-size:12px;color:var(--text-light)"><i class="fa-solid fa-eye"></i> 1.8k 조회</span>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="room-card reveal">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80" alt="부산 워케이션" loading="lazy">
+          <div class="room-img-overlay"></div>
+          <span class="room-img-badge badge-workcation">워케이션</span>
+          <div class="room-heart" onclick="toggleHeart(this)"><i class="fa-solid fa-heart"></i></div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">부산 광안리 해변 워케이션 스튜디오</div>
+          <div class="room-location"><i class="fa-solid fa-location-dot"></i> 부산광역시 수영구 광안동</div>
+          <div class="room-price">120,000원 <span>/ 1박</span></div>
+          <div class="room-tags">
+            <span class="room-tag">고속인터넷</span>
+            <span class="room-tag">오션뷰</span>
+            <span class="room-tag">업무공간</span>
+          </div>
+        </div>
+        <div class="room-footer">
+          <span class="room-rating"><i class="fa-solid fa-star"></i> 4.8 <span style="color:#ccc">(93)</span></span>
+          <span style="font-size:12px;color:var(--text-light)"><i class="fa-solid fa-eye"></i> 3.1k 조회</span>
+        </div>
+      </div>
+
+      <!-- Room 4 -->
+      <div class="room-card reveal">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="강릉 펜션" loading="lazy">
+          <div class="room-img-overlay"></div>
+          <span class="room-img-badge badge-short">단기임대</span>
+          <div class="room-heart" onclick="toggleHeart(this)"><i class="fa-solid fa-heart"></i></div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">강원 강릉 숲속 힐링 펜션 독채</div>
+          <div class="room-location"><i class="fa-solid fa-location-dot"></i> 강원특별자치도 강릉시</div>
+          <div class="room-price">155,000원 <span>/ 1박</span></div>
+          <div class="room-tags">
+            <span class="room-tag">자연뷰</span>
+            <span class="room-tag">독채</span>
+            <span class="room-tag">스파</span>
+          </div>
+        </div>
+        <div class="room-footer">
+          <span class="room-rating"><i class="fa-solid fa-star"></i> 4.9 <span style="color:#ccc">(71)</span></span>
+          <span style="font-size:12px;color:var(--text-light)"><i class="fa-solid fa-eye"></i> 1.5k 조회</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGION ===== -->
+<section class="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">지역별로 둘러보기</h2>
+        <p class="section-subtitle">원하는 여행지의 숙소를 탐색해보세요</p>
+      </div>
+    </div>
+
+    <div class="region-grid">
+      <div class="region-card reveal">
+        <div class="region-bg rg-jeju"></div>
+        <div class="region-overlay"></div>
+        <div class="region-info">
+          <div class="region-name">제주도</div>
+          <div class="region-count"><i class="fa-solid fa-house"></i> 숙소 1,204개</div>
+        </div>
+      </div>
+      <div class="region-card reveal">
+        <div class="region-bg rg-busan"></div>
+        <div class="region-overlay"></div>
+        <div class="region-info">
+          <div class="region-name">부산</div>
+          <div class="region-count"><i class="fa-solid fa-house"></i> 숙소 836개</div>
+        </div>
+      </div>
+      <div class="region-card reveal">
+        <div class="region-bg rg-seoul"></div>
+        <div class="region-overlay"></div>
+        <div class="region-info">
+          <div class="region-name">서울</div>
+          <div class="region-count"><i class="fa-solid fa-house"></i> 숙소 2,103개</div>
+        </div>
+      </div>
+      <div class="region-card reveal">
+        <div class="region-bg rg-gangwon"></div>
+        <div class="region-overlay"></div>
+        <div class="region-info">
+          <div class="region-name">강원도</div>
+          <div class="region-count"><i class="fa-solid fa-house"></i> 숙소 612개</div>
+        </div>
+      </div>
+      <div class="region-card reveal">
+        <div class="region-bg rg-gyeongju"></div>
+        <div class="region-overlay"></div>
+        <div class="region-info">
+          <div class="region-name">경주</div>
+          <div class="region-count"><i class="fa-solid fa-house"></i> 숙소 284개</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-icon si-1"><i class="fa-solid fa-house-chimney"></i></div>
+        <div class="stat-value counter" data-target="7800">0</div>
+        <div class="stat-label">등록된 숙소</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon si-2"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="stat-value counter" data-target="150000">0</div>
+        <div class="stat-label">누적 예약 건수</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon si-3"><i class="fa-solid fa-user-tie"></i></div>
+        <div class="stat-value counter" data-target="4900">0</div>
+        <div class="stat-label">활성 호스트</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon si-4"><i class="fa-solid fa-star"></i></div>
+        <div class="stat-value">4.8<span style="font-size:24px">★</span></div>
+        <div class="stat-label">평균 만족도</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOST BANNER ===== -->
+<section class="host-banner">
+  <div class="section-inner">
+    <div class="host-inner">
+      <div class="host-text reveal">
+        <div class="host-eyebrow">
+          <i class="fa-solid fa-house-circle-check"></i> 호스트 모집 중
+        </div>
+        <h2>공간을 활용하는<br><em>새로운 방법!</em></h2>
+        <p>미스터멘션의 호스트가 되어주세요.<br>빈 공간을 수익으로 전환하고, 여행자들과 특별한 경험을 나눠보세요.</p>
+
+        <div class="host-features">
+          <div class="host-feature">
+            <div class="hf-icon"><i class="fa-solid fa-coins"></i></div>
+            <div class="hf-text">
+              <strong>간편한 수익 창출</strong>
+              <span>빈 공간으로 매달 안정적인 추가 수입</span>
+            </div>
+          </div>
+          <div class="host-feature">
+            <div class="hf-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="hf-text">
+              <strong>호스트 보호 보험</strong>
+              <span>최대 1억원 손해배상 완전 보장</span>
+            </div>
+          </div>
+          <div class="host-feature">
+            <div class="hf-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="hf-text">
+              <strong>쉬운 관리 대시보드</strong>
+              <span>예약, 정산, 리뷰를 한 화면에서</span>
+            </div>
+          </div>
+          <div class="host-feature">
+            <div class="hf-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <div class="hf-text">
+              <strong>마케팅 전문 지원</strong>
+              <span>전문 사진 촬영 및 상단 노출 최적화</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="btn-host">
+          <i class="fa-solid fa-plus"></i> 호스트 등록하기
+        </a>
+      </div>
+
+      <div class="host-photo-grid reveal">
+        <div class="hp-item">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=85" alt="숙소 외관" loading="lazy">
+        </div>
+        <div class="hp-item">
+          <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=400&q=80" alt="인테리어" loading="lazy">
+        </div>
+        <div class="hp-item">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&q=80" alt="욕실" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKCATION ===== -->
+<section class="workcation">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">워케이션 프로그램</h2>
+        <p class="section-subtitle">일과 휴식을 동시에, 특별 지원 혜택을 누려보세요</p>
+      </div>
+    </div>
+
+    <div class="wc-banner reveal">
+      <div class="wc-left">
+        <div class="wc-eyebrow">
+          <i class="fa-solid fa-laptop-code"></i> 부산시 공식 협력
+        </div>
+        <h2>부산 워케이션<br>지원 프로그램</h2>
+        <p>부산시와 함께하는 특별한 워케이션.<br>최대 1박 5만원 지원 혜택을 누려보세요.</p>
+
+        <div class="wc-info">
+          <div class="wc-info-item">
+            <i class="fa-solid fa-won-sign"></i>
+            지원금 : 1박당 50,000원 (숙박비 차감)
+          </div>
+          <div class="wc-info-item">
+            <i class="fa-solid fa-moon"></i>
+            최소 3박 ~ 최대 10박 이용 가능
+          </div>
+          <div class="wc-info-item">
+            <i class="fa-solid fa-map-pin"></i>
+            부산 전 지역 참여 숙소 대상
+          </div>
+          <div class="wc-info-item">
+            <i class="fa-solid fa-phone"></i>
+            문의 : 010-6307-1188
+          </div>
+        </div>
+
+        <a href="#" class="btn-wc">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> 워케이션 신청하기
+        </a>
+      </div>
+
+      <div class="wc-right">
+        <div class="wc-stat">
+          <div class="wc-stat-icon"><i class="fa-solid fa-won-sign"></i></div>
+          <div class="wc-stat-value">50,000원</div>
+          <div class="wc-stat-label">1박당 지원금</div>
+        </div>
+        <div class="wc-stat">
+          <div class="wc-stat-icon"><i class="fa-solid fa-moon"></i></div>
+          <div class="wc-stat-value">최대 10박</div>
+          <div class="wc-stat-label">이용 기간</div>
+        </div>
+        <div class="wc-stat">
+          <div class="wc-stat-icon"><i class="fa-solid fa-gift"></i></div>
+          <div class="wc-stat-value">500,000원</div>
+          <div class="wc-stat-label">최대 혜택</div>
+        </div>
+        <div class="wc-stat">
+          <div class="wc-stat-icon"><i class="fa-solid fa-hotel"></i></div>
+          <div class="wc-stat-value">200+</div>
+          <div class="wc-stat-label">참여 숙소</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">게스트 실제 후기</h2>
+        <p class="section-subtitle">미스터멘션을 이용한 실제 고객들의 이야기</p>
+      </div>
+      <a href="#" class="section-link">전체 후기 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div class="review-avatar">김</div>
+          <div>
+            <div class="reviewer-name">김지은</div>
+            <div class="reviewer-date">2026.02.28</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="review-text">제주도 오션뷰 숙소 정말 환상적이었어요! 아침에 일어나서 바다를 바라보며 커피 한 잔 마시는 그 기분은 말로 표현이 안 됩니다. 호스트도 너무 친절하시고 청결도도 완벽했어요.</p>
+        <div class="review-room"><i class="fa-solid fa-location-dot"></i> 제주 오션뷰 독채 풀빌라 A동</div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div class="review-avatar" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">박</div>
+          <div>
+            <div class="reviewer-name">박민준</div>
+            <div class="reviewer-date">2026.03.05</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="review-text">워케이션 프로그램으로 부산에서 일주일 지냈는데 정말 최고였어요. 광안리 바다 보면서 일하니 업무 효율도 올라가고 스트레스도 풀리고! 다음번엔 더 길게 머물 예정입니다.</p>
+        <div class="review-room"><i class="fa-solid fa-location-dot"></i> 부산 광안리 해변 워케이션 스튜디오</div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div class="review-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">이</div>
+          <div>
+            <div class="reviewer-name">이수현</div>
+            <div class="reviewer-date">2026.03.08</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+        <p class="review-text">강릉 숲속 펜션에서 2박 3일 힐링했어요. 도시 소음에서 벗어나 자연 속에서 쉬니 몸과 마음이 충전된 느낌! 주변 카페도 예쁘고 음식도 맛있고 다음에 또 오고 싶어요.</p>
+        <div class="review-room"><i class="fa-solid fa-location-dot"></i> 강원 강릉 숲속 힐링 펜션 독채</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APP DOWNLOAD ===== -->
+<section class="app-section">
+  <div class="section-inner">
+    <h2>앱으로 더 편리하게!</h2>
+    <p>미스터멘션 앱을 다운받고 언제 어디서나 나만의 숙소를 찾아보세요</p>
+    <div class="app-buttons">
+      <div class="app-btn">
+        <i class="fa-brands fa-apple"></i>
+        <div class="app-btn-text">
+          <small>Download on the</small>
+          <strong>App Store</strong>
+        </div>
+      </div>
+      <div class="app-btn">
+        <i class="fa-brands fa-google-play"></i>
+        <div class="app-btn-text">
+          <small>Get it on</small>
+          <strong>Google Play</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo"><i class="fa-solid fa-house-chimney-heart"></i> 미스터<span>멘션</span></span>
+        <p class="footer-desc">
+          단기임대·월세 공유 플랫폼 미스터멘션<br>
+          당신의 완벽한 쉼터를 찾아드립니다.<br>
+          호스트와 게스트를 연결하는 스마트한 방법.
+        </p>
+        <div class="footer-social">
+          <div class="social-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="social-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="social-btn"><i class="fa-brands fa-youtube"></i></div>
+          <div class="social-btn"><i class="fa-brands fa-x-twitter"></i></div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>서비스</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 단기임대</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 월세</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 워케이션</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 이벤트</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 호스트 등록</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>지역</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 제주도</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 서울</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 부산</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 강원도</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 경주</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>고객센터</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-phone"></i> 1544-5154</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 이용약관</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 개인정보처리방침</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 자주 묻는 질문</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 공지사항</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <div class="footer-info">
+        (주)미스터멘션 &nbsp;|&nbsp; 대표 : 김멘션 &nbsp;|&nbsp; 사업자등록번호 : 359-88-00176<br>
+        서울시 강남구 테헤란로 123 &nbsp;|&nbsp; 부산시 해운대구 우동 456
+      </div>
+      <div class="footer-links">
+        <a href="#">이용약관</a>
+        <a href="#">개인정보처리방침</a>
+        <a href="#">위치기반서비스</a>
+        <a href="#">© 2026 미스터멘션</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING ===== -->
+<div class="floating">
+  <div class="float-btn float-chat" title="채팅 상담"><i class="fa-solid fa-comment-dots"></i></div>
+  <div class="float-btn float-top" title="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></div>
+</div>
+
+<script>
+  // Heart toggle
+  function toggleHeart(el) {
+    el.classList.toggle('active');
+    const icon = el.querySelector('i');
+    if (el.classList.contains('active')) {
+      icon.style.color = '#e84c3d';
+    } else {
+      icon.style.color = '#ccc';
+    }
+  }
+
+  // Initialize heart colors
+  document.querySelectorAll('.room-heart').forEach(el => {
+    const icon = el.querySelector('i');
+    icon.style.color = el.classList.contains('active') ? '#e84c3d' : '#ccc';
+  });
+
+  // Region tabs
+  document.querySelectorAll('.region-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = target / 90;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current).toLocaleString();
+    }, 18);
+  }
+
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = 'true';
+        animateCounter(entry.target);
+        counterObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter[data-target]').forEach(el => counterObs.observe(el));
+
+  // Placeholder cycle
+  const input = document.querySelector('.hero-search input');
+  const hints = ['제주 오션뷰 풀빌라...', '부산 워케이션 공간...', '서울 강남 단기 월세...', '강릉 숲속 힐링 펜션...'];
+  let hi = 0;
+  setInterval(() => { hi = (hi + 1) % hints.length; input.placeholder = hints[hi]; }, 2800);
+</script>
+</body>
+</html>
